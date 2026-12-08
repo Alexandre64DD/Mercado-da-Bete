@@ -25,9 +25,35 @@ main{min-width:0}.topbar{height:76px;background:white;border-bottom:1px solid va
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{padding:14px 16px;gap:12px}.brand{padding:0}.sidebar nav{display:flex;overflow:auto}.nav-label,.sidebar-foot{display:none}.nav button{white-space:nowrap;padding:10px}.topbar{height:60px;padding:0 18px}.content{padding:25px 18px 45px}.grid,.actions{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.heading{display:block}.heading .btn{margin-top:14px}.grid,.actions,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.content{padding:22px 14px}.topbar{padding:0 14px}.profile div:last-child{display:none}.form-actions{flex-direction:column-reverse}.form-actions .btn{width:100%}}
+    body.alto-contraste {
+    background: #000 !important;
+    color: #fff !important;
+  }
+
+  body.alto-contraste * {
+    color: #fff !important;
+    border-color: #ff0 !important;
+  }
+
+  body.alto-contraste button,
+  body.alto-contraste input,
+  body.alto-contraste select {
+    background: #000 !important;
+    color: #ff0 !important;
+    border: 2px solid #ff0 !important;
+  }
+ body.alto-contraste .sidebar,
+body.alto-contraste .topbar,
+body.alto-contraste .panel,
+body.alto-contraste .stat,
+body.alto-contraste .action-card,
+body.alto-contraste th {
+  background: #000 !important;
+}
 </style>
 </head>
 <body>
+ <button id="contraste">Ativar alto contraste</button>
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="logo">🛒</div><div><strong>Mercado da Bete</strong><small>Painel de gestão</small></div></div>
@@ -88,5 +114,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 </div>
 <script src="logic.js"></script>
 <div id="toast" class="toast hidden" role="status"></div>
+ <script>
+  const botao = document.getElementById('contraste');
+
+  botao.addEventListener('click', function() {
+    document.body.classList.toggle('alto-contraste');
+
+    botao.textContent =
+      document.body.classList.contains('alto-contraste')
+      ? 'Desativar alto contraste'
+      : 'Ativar alto contraste';
+  });
+</script>
 </body>
 </html>
