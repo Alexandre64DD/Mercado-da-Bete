@@ -1,0 +1,18 @@
+{
+  "name": "mercado-da-bete-main",
+  "version": "1.0.0",
+  "description": "Mercado da Bete",
+  "main": "index.js",
+"scripts": {
+  "test": "vitest",
+  "coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}
